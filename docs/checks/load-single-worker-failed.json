@@ -1,0 +1,16 @@
+{
+  "target": "http://127.0.0.1:3001",
+  "requests": 5000,
+  "plannedDurationSeconds": 180,
+  "elapsedSeconds": 184,
+  "errors": 4833,
+  "semanticErrors": 4833,
+  "statuses": {
+    "200": 5000
+  },
+  "p50ms": 4019,
+  "p95ms": 4044,
+  "p99ms": 4051,
+  "node": "v24.18.0",
+  "timestamp": "2026-11-16T10:14:27.044Z"
+}

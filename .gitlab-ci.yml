@@ -1,0 +1,41 @@
+stages: [verify]
+frontend:
+  stage: verify
+  image: node:22-bookworm-slim
+  script:
+    - cd apps/web
+    - npm ci --no-audit --no-fund
+    - npm test
+    - npm run build
+  cache:
+    key: npm-eventhub
+    paths: [apps/web/.npm/]
+backend:
+  stage: verify
+  image: php:8.5-cli-bookworm
+  services:
+    - name: postgres:17.6-bookworm
+      alias: postgres
+  variables:
+    POSTGRES_DB: eventhub
+    POSTGRES_USER: eventhub
+    POSTGRES_PASSWORD: test-password
+    DATABASE_DSN: pgsql:host=postgres;port=5432;dbname=eventhub
+    DATABASE_USER: eventhub
+    DATABASE_PASSWORD: test-password
+    GATEWAY_INTERNAL_URL: http://127.0.0.1:18081
+    PORT: "18081"
+    STATE_FILE: /tmp/eventhub-test-gateway.json
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends git unzip libpq-dev libonig-dev nodejs
+    - docker-php-ext-install pdo_pgsql mbstring
+    - curl -fsSL https://getcomposer.org/installer -o /tmp/composer-setup.php
+    - php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
+    - cd apps/api && composer install --no-interaction --prefer-dist && cd ../..
+    - node doubles/src/gateway.js > /tmp/gateway.log 2>&1 &
+  script:
+    - php apps/api/tests/integration.php
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths: [artifacts/]

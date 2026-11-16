@@ -1,0 +1,9 @@
+.git
+.tools
+artifacts
+**/node_modules
+**/.next
+**/vendor
+**/var
+.env
+.playwright-mcp

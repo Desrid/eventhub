@@ -1,0 +1,14 @@
+{
+  "passed": 7,
+  "checks": [
+    "Participant signs in on mobile",
+    "Two colleagues register together on a Bitrix-sourced event",
+    "Free group booking cancels through the UI",
+    "Original gateway payment returns to the correct origin and confirms via webhook",
+    "Paid cancellation completes an asynchronous gateway refund",
+    "Mailpit contains delivered confirmation emails",
+    "Organizer can open events and paginated attendee tables"
+  ],
+  "viewport": "390x844",
+  "timestamp": "2026-11-16T10:03:48.279Z"
+}

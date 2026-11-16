@@ -1,0 +1,124 @@
+name: eventhub
+services:
+  postgres:
+    image: postgres:17.6-bookworm
+    environment:
+      POSTGRES_DB: eventhub
+      POSTGRES_USER: eventhub
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-eventhub-local}
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventhub -d eventhub"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  bitrix-db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: eventhub_bitrix
+      MARIADB_USER: eventhub
+      MARIADB_PASSWORD: ${BITRIX_DB_PASSWORD:-eventhub-local}
+      MARIADB_ROOT_PASSWORD: ${BITRIX_DB_ROOT_PASSWORD:-local-root-change-me}
+    volumes: ["bitrix-db-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    image: eventhub-api:local
+    environment: &api-env
+      APP_ENV: prod
+      APP_SECRET: ${APP_SECRET:-local-app-secret-change-me}
+      DATABASE_DSN: pgsql:host=postgres;port=5432;dbname=eventhub
+      DATABASE_USER: eventhub
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-eventhub-local}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-EventHub-local-2026}
+      CONTENT_SYNC_SECRET: ${CONTENT_SYNC_SECRET:-local-content-secret-change-me}
+      GATEWAY_INTERNAL_URL: http://gateway:8080
+      GATEWAY_SHOP_ID: ${GATEWAY_SHOP_ID:-eventhub-shop}
+      GATEWAY_SECRET: ${GATEWAY_SECRET:-test_secret_change_me}
+      GATEWAY_WEBHOOK_URL: http://api:8000/webhooks/gateway
+      PUBLIC_WEB_URL: ${PUBLIC_WEB_URL:-http://localhost:3000}
+      MAILER_DSN: smtp://smtp:1025
+      BITRIX_EXPORT_URL: http://bitrix/local/eventhub/export.php
+      FEATURE_OPERATIONS: ${FEATURE_OPERATIONS:-0}
+      BFF_SECRET: ${BFF_SECRET:-local-bff-secret-change-me}
+    depends_on:
+      postgres: { condition: service_healthy }
+    command: ["sh", "/app/start.sh"]
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "php",
+          "-r",
+          "exit(@file_get_contents('http://localhost:8000/health/ready')===false?1:0);",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  worker:
+    image: eventhub-api:local
+    environment: *api-env
+    command: ["php", "bin/console", "worker"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+  scheduler:
+    image: eventhub-api:local
+    environment: *api-env
+    command:
+      ["sh", "-c", "while true; do php bin/console reconcile; sleep 30; done"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+  bitrix:
+    build: { context: ., dockerfile: bitrix/Dockerfile }
+    image: eventhub-bitrix:local
+    environment: &bitrix-env
+      BITRIX_DB_HOST: bitrix-db
+      BITRIX_DB_USER: eventhub
+      BITRIX_DB_PASSWORD: ${BITRIX_DB_PASSWORD:-eventhub-local}
+      BITRIX_DB_NAME: eventhub_bitrix
+      BITRIX_ADMIN_PASSWORD: ${DEMO_PASSWORD:-EventHub-local-2026}
+      CONTENT_SYNC_SECRET: ${CONTENT_SYNC_SECRET:-local-content-secret-change-me}
+      EVENTHUB_CONTENT_URL: http://api:8000/internal/content
+    volumes: ["bitrix-files:/var/www/html"]
+    ports: ["127.0.0.1:8088:80"]
+    depends_on:
+      bitrix-db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "test", "-f", "/var/www/html/.eventhub-ready"]
+      interval: 10s
+      timeout: 3s
+      retries: 90
+  bitrix-worker:
+    image: eventhub-bitrix:local
+    environment: *bitrix-env
+    command: ["php", "/opt/eventhub/worker.php"]
+    volumes: ["bitrix-files:/var/www/html"]
+    depends_on:
+      bitrix: { condition: service_healthy }
+      api: { condition: service_healthy }
+    restart: unless-stopped
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    environment:
+      API_INTERNAL_URL: http://api:8000
+      PUBLIC_WEB_URL: ${PUBLIC_WEB_URL:-http://localhost:3000}
+      BFF_SECRET: ${BFF_SECRET:-local-bff-secret-change-me}
+      TRUST_PROXY: "1"
+    depends_on:
+      api: { condition: service_healthy }
+  ingress:
+    image: nginx:1.28-alpine
+    ports: ["127.0.0.1:3000:80"]
+    volumes: ["./infra/web-nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [web]
+volumes:
+  postgres-data:
+  bitrix-db-data:
+  bitrix-files:

@@ -1,0 +1,15 @@
+{
+  "passed": 10,
+  "checks": [
+    "No overflow at 360px",
+    "No overflow at 390px",
+    "No overflow at 768px",
+    "No overflow at 1440px",
+    "axe WCAG 2.1 A/AA scan reports no violations",
+    "Topic navigation preserves URL and returns two events",
+    "Shared selection survives reload",
+    "Language switch preserves selection",
+    "Preview cannot register or pay",
+    "Keyboard skip link is first"
+  ]
+}

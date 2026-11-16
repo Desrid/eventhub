@@ -1,0 +1,16 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+require dirname(__DIR__).'/vendor/autoload.php';
+use App\Db;
+$command=$argv[1]??'help';$db=new Db();
+if($command==='migrate'){
+ $db->transaction(function()use($db){$db->run('SELECT pg_advisory_xact_lock(6102026)');$db->pdo->exec('CREATE TABLE IF NOT EXISTS schema_migrations(version text PRIMARY KEY,applied_at timestamptz NOT NULL DEFAULT now())');foreach(glob(dirname(__DIR__).'/migrations/*.sql') as $file){$version=basename($file,'.sql');if($db->one('SELECT version FROM schema_migrations WHERE version=?',[$version]))continue;$db->pdo->exec(file_get_contents($file));$db->run('INSERT INTO schema_migrations(version) VALUES(?)',[$version]);}});echo "Migrations applied\n";
+}elseif($command==='seed-users'){
+ $password=getenv('DEMO_PASSWORD');if(!$password)throw new RuntimeException('DEMO_PASSWORD is required');
+ foreach(['participant','organizer','admin'] as $role)$db->run('INSERT INTO users(id,email,name,password_hash,role) VALUES(?,?,?,?,?) ON CONFLICT(email) DO NOTHING',[Db::id(),$role.'@eventhub.test',ucfirst($role),password_hash($password,PASSWORD_DEFAULT),$role]);echo "Demo users prepared; event content must come from Bitrix\n";
+}elseif($command==='worker'){
+ $worker=new App\Worker($db);$once=in_array('--once',$argv,true);do{$did=$worker->tick();if(!$did&&!$once)usleep(300000);}while(!$once);
+}elseif($command==='reconcile'){
+ (new App\Worker($db))->reconcile();echo "Reconciliation complete\n";
+}else{echo "Commands: migrate, seed-users, worker [--once], reconcile\n";}
