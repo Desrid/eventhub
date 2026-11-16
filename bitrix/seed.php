@@ -13,6 +13,19 @@ require $_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/main/include/prolog_before.ph
 if (!class_exists('EventHubBridge')) {
     require_once __DIR__.'/bridge.php';
 }
+// The current Bitrix authentication screen depends on the security/MFA classes,
+// even when no second factor is configured for the demo administrator.
+if (!Bitrix\Main\Loader::includeModule('security')) {
+    require $_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/security/install/index.php';
+    $securityModule = new security();
+    if (!$securityModule->InstallDB()) {
+        throw new RuntimeException('Cannot install the Bitrix security module');
+    }
+    $securityModule->InstallFiles();
+    if (!Bitrix\Main\Loader::includeModule('security')) {
+        throw new RuntimeException('Cannot load the Bitrix security module');
+    }
+}
 if (!Bitrix\Main\Loader::includeModule('iblock')) {
     require $_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/iblock/install/index.php';
     $module = new iblock();
