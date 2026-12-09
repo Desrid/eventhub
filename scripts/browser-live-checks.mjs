@@ -34,6 +34,7 @@ try {
   await page
     .getByRole("button", { name: "Отменить запись", exact: true })
     .click();
+  await page.getByRole("button", { name: "Да, отменить", exact: true }).click();
   await page.getByText("Отменено", { exact: true }).waitFor();
   checks.push("Free group booking cancels through the UI");
   await page.goto(base + "/events/frontend-future");
@@ -63,6 +64,7 @@ try {
   await page
     .getByRole("button", { name: "Отменить запись", exact: true })
     .click();
+  await page.getByRole("button", { name: "Да, отменить", exact: true }).click();
   await page
     .getByText("Деньги возвращены", { exact: true })
     .waitFor({ timeout: 20000 });

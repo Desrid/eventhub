@@ -1,0 +1,6 @@
+pre-commit:
+  commands:
+    frontend:
+      root: apps/web/
+      glob: '*.{ts,tsx,js,mjs,json,css,yml}'
+      run: npm run verify:fast

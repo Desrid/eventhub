@@ -1,0 +1,563 @@
+[
+  {
+    "name": "@base-ui/react",
+    "version": "1.9.0",
+    "installed": "1.9.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/core"
+    ]
+  },
+  {
+    "name": "@faker-js/faker",
+    "version": "10.6.0",
+    "installed": "10.6.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/api"
+    ]
+  },
+  {
+    "name": "@kubb/adapter-oas",
+    "version": "5.5.6",
+    "installed": "5.5.6",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/api"
+    ]
+  },
+  {
+    "name": "@kubb/plugin-client",
+    "version": "5.5.4",
+    "installed": "5.5.4",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/api"
+    ]
+  },
+  {
+    "name": "@kubb/plugin-faker",
+    "version": "5.1.0",
+    "installed": "5.1.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/api"
+    ]
+  },
+  {
+    "name": "@kubb/plugin-ts",
+    "version": "5.0.5",
+    "installed": "5.0.5",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/api"
+    ]
+  },
+  {
+    "name": "@kubb/plugin-zod",
+    "version": "5.4.3",
+    "installed": "5.4.3",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/api"
+    ]
+  },
+  {
+    "name": "@playwright/test",
+    "version": "1.65.1",
+    "installed": "1.65.1",
+    "license": "Apache-2.0",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@redocly/cli",
+    "version": "2.62.1",
+    "installed": "2.62.1",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/api"
+    ]
+  },
+  {
+    "name": "@sentry/nextjs",
+    "version": "11.6.0",
+    "installed": "11.6.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@storybook/addon-a11y",
+    "version": "10.6.1",
+    "installed": "10.6.1",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@storybook/addon-docs",
+    "version": "10.6.1",
+    "installed": "10.6.1",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@storybook/nextjs-vite",
+    "version": "10.6.1",
+    "installed": "10.6.1",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@t3-oss/env-nextjs",
+    "version": "0.13.11",
+    "installed": "0.13.11",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@tailwindcss/postcss",
+    "version": "4.3.5",
+    "installed": "4.3.5",
+    "license": "MIT",
+    "previous": "^4.1.0",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@tanstack/react-form",
+    "version": "1.33.5",
+    "installed": "1.33.5",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/core"
+    ]
+  },
+  {
+    "name": "@tanstack/react-query",
+    "version": "5.104.1",
+    "installed": "5.104.1",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@types/node",
+    "version": "26.6.4",
+    "installed": "26.6.4",
+    "license": "MIT",
+    "previous": "^22.0.0",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@types/react",
+    "version": "19.3.0",
+    "installed": "19.3.0",
+    "license": "MIT",
+    "previous": "^19.0.0",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@types/react-dom",
+    "version": "19.3.0",
+    "installed": "19.3.0",
+    "license": "MIT",
+    "previous": "^19.0.0",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@typescript/typescript6",
+    "version": "6.0.2",
+    "installed": "6.0.2",
+    "license": "Apache-2.0",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@vercel/otel",
+    "version": "2.1.3",
+    "installed": "2.1.3",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@vitejs/plugin-react",
+    "version": "6.1.2",
+    "installed": "6.1.2",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "@vitest/browser-playwright",
+    "version": "5.0.3",
+    "installed": "5.0.3",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "adze",
+    "version": "2.3.0",
+    "installed": "2.3.0",
+    "license": "Apache-2.0",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "axe-core",
+    "version": "^4.14.0",
+    "installed": "4.14.0",
+    "license": "MPL-2.0",
+    "previous": "^4.14.0",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "babel-plugin-react-compiler",
+    "version": "1.0.0",
+    "installed": "1.0.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "class-variance-authority",
+    "version": "0.7.1",
+    "installed": "0.7.1",
+    "license": "Apache-2.0",
+    "previous": null,
+    "workspaces": [
+      "@repo/core"
+    ]
+  },
+  {
+    "name": "clsx",
+    "version": "2.1.1",
+    "installed": "2.1.1",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/core"
+    ]
+  },
+  {
+    "name": "commitizen",
+    "version": "4.3.2",
+    "installed": "4.3.2",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "cz-conventional-changelog",
+    "version": "3.3.0",
+    "installed": "3.3.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "framer-motion",
+    "version": "14.0.0",
+    "installed": "14.0.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "jscpd",
+    "version": "5.4.1",
+    "installed": "5.4.1",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "knip",
+    "version": "6.41.0",
+    "installed": "6.41.0",
+    "license": "ISC",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "kubb",
+    "version": "5.5.6",
+    "installed": "5.5.6",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/api"
+    ]
+  },
+  {
+    "name": "lefthook",
+    "version": "2.2.1",
+    "installed": "2.2.1",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "lucide-react",
+    "version": "1.54.0",
+    "installed": "1.54.0",
+    "license": "ISC",
+    "previous": "^0.468.0",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "next",
+    "version": "16.4.6",
+    "installed": "16.4.6",
+    "license": "MIT",
+    "previous": "16.4.6",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "nuqs",
+    "version": "2.10.2",
+    "installed": "2.10.2",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "oxfmt",
+    "version": "0.72.0",
+    "installed": "0.72.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "oxlint",
+    "version": "1.87.0",
+    "installed": "1.87.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "playwright",
+    "version": "^1.65.1",
+    "installed": "1.65.1",
+    "license": "Apache-2.0",
+    "previous": "^1.65.1",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "prom-client",
+    "version": "15.1.3",
+    "installed": "15.1.3",
+    "license": "Apache-2.0",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "react",
+    "version": "19.3.0",
+    "installed": "19.3.0",
+    "license": "MIT",
+    "previous": "19.2.0",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "react-dom",
+    "version": "19.3.0",
+    "installed": "19.3.0",
+    "license": "MIT",
+    "previous": "19.2.0",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "server-only",
+    "version": "0.0.1",
+    "installed": "0.0.1",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "storybook",
+    "version": "10.6.1",
+    "installed": "10.6.1",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "tailwind-merge",
+    "version": "3.7.0",
+    "installed": "3.7.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "@repo/core"
+    ]
+  },
+  {
+    "name": "tailwindcss",
+    "version": "4.3.5",
+    "installed": "4.3.5",
+    "license": "MIT",
+    "previous": "^4.1.0",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "tsx",
+    "version": "4.23.15",
+    "installed": "4.23.15",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "typescript",
+    "version": "7.0.2",
+    "installed": "7.0.2",
+    "license": "Apache-2.0",
+    "previous": "^5.9.0",
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "vite",
+    "version": "8.3.4",
+    "installed": "8.3.4",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "vitest",
+    "version": "5.0.3",
+    "installed": "5.0.3",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "vitest-browser-react",
+    "version": "2.3.0",
+    "installed": "2.3.0",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "yaml",
+    "version": "2.9.1",
+    "installed": "2.9.1",
+    "license": "ISC",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web"
+    ]
+  },
+  {
+    "name": "zod",
+    "version": "4.6.5",
+    "installed": "4.6.5",
+    "license": "MIT",
+    "previous": null,
+    "workspaces": [
+      "eventhub-web",
+      "@repo/api"
+    ]
+  }
+]

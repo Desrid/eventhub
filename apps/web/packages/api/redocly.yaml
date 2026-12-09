@@ -1,0 +1,9 @@
+extends:
+  - recommended
+rules:
+  # Private application contract, no distribution license is assigned here.
+  info-license: off
+  # Catalog availability failures may be 5xx; do not invent client errors.
+  operation-4xx-response: off
+  # Components retained from the owning backend contract may serve other transports.
+  no-unused-components: off

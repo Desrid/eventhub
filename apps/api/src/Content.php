@@ -52,6 +52,9 @@ final class Content
             if (!is_string($s['name'] ?? null) || !is_string($s['initials'] ?? null) || !is_string($s['role']['ru'] ?? null) || !is_string($s['role']['en'] ?? null)) {
                 throw new Problem('invalid_content', 'Invalid speaker');
             }
+            if (isset($s['photoUrl']) && (!is_string($s['photoUrl']) || strlen($s['photoUrl']) > 2048 || !preg_match('~^(https?://|/[^/])~', $s['photoUrl']))) {
+                throw new Problem('invalid_content', 'Invalid speaker photo URL');
+            }
         }
         foreach ($data['program'] as $p) {
             if (!preg_match('/^\d\d:\d\d$/D', $p['time'] ?? '') || !is_string($p['title']['ru'] ?? null) || !is_string($p['title']['en'] ?? null)) {

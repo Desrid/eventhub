@@ -1,26 +1,30 @@
-import { notFound } from "next/navigation";
-import { localeOf, Filters } from "@/lib/events";
-import { previewEvents } from "@/lib/preview";
-import { EventDetail } from "@/components/event-detail";
+import { Suspense } from 'react'
+import Loading from '@/app/loading'
+import { notFound } from 'next/navigation'
+import { localeOf, type Filters } from '@/lib/events'
+import { previewEvents } from '@/lib/preview'
+import { EventDetail } from '@/components/event-detail'
 export const metadata = {
-  title: "Событие · Предпросмотр",
+  title: 'Событие · Предпросмотр',
   robots: { index: false, follow: false },
-};
-export default async function Detail({
+}
+async function PageContent({
   params,
   searchParams,
 }: {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<Filters>;
+  params: Promise<{ slug: string }>
+  searchParams: Promise<Filters>
 }) {
-  const { slug } = await params;
-  const event = previewEvents.find((e) => e.slug === slug);
-  if (!event) notFound();
+  const { slug } = await params
+  const event = previewEvents.find((e) => e.slug === slug)
+  if (!event) notFound()
+  return <EventDetail event={event} lang={localeOf((await searchParams).lang)} preview />
+}
+
+export default function Page(props: Parameters<typeof PageContent>[0]) {
   return (
-    <EventDetail
-      event={event}
-      lang={localeOf((await searchParams).lang)}
-      preview
-    />
-  );
+    <Suspense fallback={<Loading />}>
+      <PageContent {...props} />
+    </Suspense>
+  )
 }

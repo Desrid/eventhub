@@ -1,17 +1,19 @@
-import { Header, Footer } from "@/components/ui";
-import { Account } from "@/components/account";
-import { localeOf } from "@/lib/events";
+import { Suspense } from 'react'
+import Loading from '@/app/loading'
+import { Header, Footer } from '@/components/ui'
+import { Account } from '@/components/account'
+import { localeOf } from '@/lib/events'
 export const metadata = {
-  title: "Мои билеты",
+  title: 'Мои билеты',
   robots: { index: false, follow: false },
-};
-export default async function Page({
+}
+async function PageContent({
   searchParams,
 }: {
-  searchParams: Promise<{ lang?: string; next?: string }>;
+  searchParams: Promise<{ lang?: string; next?: string }>
 }) {
-  const params = await searchParams;
-  const lang = localeOf(params.lang);
+  const params = await searchParams
+  const lang = localeOf(params.lang)
   return (
     <>
       <Header lang={lang} />
@@ -20,5 +22,13 @@ export default async function Page({
       </main>
       <Footer lang={lang} />
     </>
-  );
+  )
+}
+
+export default function Page(props: Parameters<typeof PageContent>[0]) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <PageContent {...props} />
+    </Suspense>
+  )
 }

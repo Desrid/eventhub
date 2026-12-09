@@ -86,6 +86,7 @@ services:
       BITRIX_ADMIN_PASSWORD: ${DEMO_PASSWORD:-EventHub-local-2026}
       CONTENT_SYNC_SECRET: ${CONTENT_SYNC_SECRET:-local-content-secret-change-me}
       EVENTHUB_CONTENT_URL: http://api:8000/internal/content
+      BITRIX_PUBLIC_URL: ${BITRIX_PUBLIC_URL:-http://localhost:8088}
     volumes: ["bitrix-files:/var/www/html"]
     ports: ["127.0.0.1:8088:80"]
     depends_on:

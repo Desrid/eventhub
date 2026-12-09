@@ -1,0 +1,8 @@
+Conference photograph: 2018-02-03 FOSDEM 03
+Photographer: Nemo bis
+https://commons.wikimedia.org/wiki/File:2018-02-03_FOSDEM_03.jpg
+Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+The EventHub version is resized, colour graded and encoded as WebP under the same license. The home page crops the photograph to the available viewport.
+
+The six subject illustrations were created specifically for EventHub.

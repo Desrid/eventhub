@@ -1,0 +1,33 @@
+{
+  "ignoreIssues": { "packages/api/codegen/schemas/**": ["duplicates"] },
+  "workspaces": {
+    ".": {
+      "entry": [
+        "src/app/**/{page,layout,route,loading,error,not-found,sitemap,robots,opengraph-image}.tsx!",
+        "src/app/**/route.ts!",
+        "src/app/{sitemap,robots}.ts!",
+        "src/{proxy,instrumentation,instrumentation-client}.ts!",
+        "tests/**/*.ts",
+        "vitest.config.ts",
+        "playwright.config.ts",
+        ".storybook/*.ts"
+      ],
+      "project": ["src/**/*.{ts,tsx}!", "tests/**/*.ts"]
+    },
+    "packages/core": {
+      "entry": ["index.ts!", "form.tsx!", "**/*.stories.tsx", "**/*.component.test.tsx"],
+      "project": ["**/*.{ts,tsx}!"]
+    },
+    "packages/api": {
+      "entry": [
+        "index.ts!",
+        "client.ts!",
+        "query.ts!",
+        "codegen/**/*.ts!",
+        "kubb.config.ts",
+        "generators/*.ts"
+      ],
+      "project": ["*.ts!", "codegen/**/*.ts!", "generators/*.ts"]
+    }
+  }
+}

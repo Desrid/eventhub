@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from 'next/link'
 export default function NotFound() {
   return (
     <main id="main" className="container empty-state">
@@ -9,5 +9,5 @@ export default function NotFound() {
         В каталог
       </Link>
     </main>
-  );
+  )
 }

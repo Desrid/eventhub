@@ -1,0 +1,15 @@
+{
+  "singleQuote": true,
+  "semi": false,
+  "tabWidth": 2,
+  "printWidth": 100,
+  "ignorePatterns": [
+    ".next*/**",
+    "storybook-static/**",
+    "test-results/**",
+    "playwright-report/**",
+    "package-lock.json",
+    "next-env.d.ts",
+    "packages/api/bundled.yaml"
+  ]
+}

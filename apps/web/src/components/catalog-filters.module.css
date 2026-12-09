@@ -1,0 +1,127 @@
+.form:global(.filter-form) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px;
+  gap: 12px;
+}
+.search:global(.search-field) {
+  grid-column: 1;
+  min-height: 56px;
+  min-width: 0;
+  padding-inline: 18px;
+}
+.toggle {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid #393540;
+  border-radius: 12px;
+  background: #1b1922;
+  color: #e7d8ff;
+}
+.toggle:hover,
+.toggle[aria-expanded='true'] {
+  background: #33283f;
+  border-color: #9c80bd;
+}
+.dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d7bcff;
+  top: 9px;
+  right: 9px;
+}
+.panel {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 18px;
+  padding: 24px;
+  border: 1px solid #393540;
+  border-radius: 18px;
+  background: #17141e;
+}
+.panel[hidden] {
+  display: none;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  font-size: 12px;
+  color: #d9cfe5;
+  min-width: 0;
+}
+.field :global(.ds-select) {
+  width: 100%;
+  min-height: 44px;
+  background: #211c2b;
+  border: 1px solid #53495e;
+  border-radius: 8px;
+  padding-inline: 12px;
+}
+.panel :global(.ds-date) {
+  min-width: 0;
+}
+.panel :global(.ds-date-input) {
+  min-width: 0;
+}
+.panel :global(.ds-date input) {
+  min-width: 0;
+}
+.available {
+  grid-column: 1 / -2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.reset {
+  justify-self: end;
+  padding: 10px 0 10px 16px;
+  background: transparent;
+  color: #ddc7fa;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1000px) {
+  .panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .form:global(.filter-form) {
+    grid-template-columns: minmax(0, 1fr) 52px;
+    gap: 8px;
+  }
+  .search:global(.search-field) {
+    min-height: 52px;
+    padding-inline: 12px;
+    gap: 9px;
+  }
+  .search:global(.search-field) input {
+    font-size: 13px;
+  }
+  .toggle {
+    width: 52px;
+    height: 52px;
+  }
+  .panel {
+    padding: 18px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .available {
+    grid-column: 1;
+    line-height: 1.5;
+  }
+  .reset {
+    justify-self: start;
+    padding-left: 0;
+  }
+}

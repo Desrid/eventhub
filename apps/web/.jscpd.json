@@ -1,0 +1,8 @@
+{
+  "threshold": 3,
+  "minLines": 12,
+  "minTokens": 100,
+  "path": ["src", "packages/core", "packages/api"],
+  "ignore": ["**/codegen/**", "**/*.stories.tsx", "**/*.test.*"],
+  "reporters": ["console"]
+}

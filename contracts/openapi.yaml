@@ -2,7 +2,8 @@ openapi: 3.1.0
 info:
   title: EventHub API
   version: 1.0.0
-  description: Content originates in Bitrix. Monetary values are integer kopecks. Instants are RFC3339; event time zones are IANA identifiers.
+  description: Content originates in Bitrix. Monetary values are integer kopecks.
+    Instants are RFC3339; event time zones are IANA identifiers.
 servers:
   - url: http://localhost:8000
 security:
@@ -14,18 +15,19 @@ paths:
       summary: Published upcoming events with fresh seat availability (up to 500)
       responses:
         "200":
-          description: No-store inventory snapshot. Availability is not a promise until registration commits.
+          description: No-store inventory snapshot. Availability is not a promise until
+            registration commits.
           content:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required:
+                  - items
                 properties:
                   items:
-                    {
-                      type: array,
-                      items: { $ref: "#/components/schemas/Event" },
-                    }
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CatalogEvent"
   /api/v1/auth/register:
     post:
       security: []
@@ -38,13 +40,20 @@ paths:
               allOf:
                 - $ref: "#/components/schemas/Credentials"
                 - type: object
-                  required: [name]
+                  required:
+                    - name
                   properties:
-                    { name: { type: string, minLength: 2, maxLength: 100 } }
+                    name:
+                      type: string
+                      minLength: 2
+                      maxLength: 100
       responses:
-        "200": { $ref: "#/components/responses/Session" }
-        "409": { $ref: "#/components/responses/Problem" }
-        "429": { $ref: "#/components/responses/Problem" }
+        "200":
+          $ref: "#/components/responses/Session"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /api/v1/auth/login:
     post:
       security: []
@@ -53,21 +62,46 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: "#/components/schemas/Credentials" }
+            schema:
+              $ref: "#/components/schemas/Credentials"
       responses:
-        "200": { $ref: "#/components/responses/Session" }
-        "401": { $ref: "#/components/responses/Problem" }
-        "429": { $ref: "#/components/responses/Problem" }
+        "200":
+          $ref: "#/components/responses/Session"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /api/v1/auth/me:
     get:
       responses:
-        "200": { description: "Current user: id, email, name and role" }
-        "401": { $ref: "#/components/responses/Problem" }
+        "200":
+          description: "Current user: id, email, name and role"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - user
+                properties:
+                  user:
+                    $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Problem"
   /api/v1/auth/logout:
     post:
       summary: Revoke the current session
       responses:
-        "200": { description: Session revoked }
+        "200":
+          description: Session revoked
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                properties:
+                  ok:
+                    type: boolean
   /api/v1/registrations:
     post:
       summary: Atomically book 1–10 unique attendees
@@ -75,44 +109,78 @@ paths:
         - in: header
           name: Idempotency-Key
           required: true
-          schema: { type: string, pattern: "^[a-zA-Z0-9_-]{8,64}$" }
+          schema:
+            type: string
+            pattern: ^[a-zA-Z0-9_-]{8,64}$
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [eventId, attendees]
+              required:
+                - eventId
+                - attendees
               properties:
-                eventId: { type: string }
-                locale: { type: string, enum: [ru, en], default: ru }
+                eventId:
+                  type: string
+                locale:
+                  type: string
+                  enum:
+                    - ru
+                    - en
+                  default: ru
                 attendees:
                   type: array
                   minItems: 1
                   maxItems: 10
                   items:
                     type: object
-                    required: [name, email]
+                    required:
+                      - name
+                      - email
                     properties:
-                      name: { type: string, minLength: 2, maxLength: 100 }
-                      email: { type: string, format: email, maxLength: 254 }
+                      name:
+                        type: string
+                        minLength: 2
+                        maxLength: 100
+                      email:
+                        type: string
+                        format: email
+                        maxLength: 254
       responses:
         "201":
           description: New or previously created matching order
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/Order" }
-        "401": { $ref: "#/components/responses/Problem" }
-        "409": { $ref: "#/components/responses/Problem" }
-        "429": { $ref: "#/components/responses/Problem" }
+              schema:
+                $ref: "#/components/schemas/Order"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /api/v1/orders:
     get:
       summary: Current payer's latest 100 orders
       responses:
         "200":
-          { description: Object containing an items array of Order objects }
+          description: Object containing an items array of Order objects
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Order"
   /api/v1/orders/{id}:
-    parameters: [{ $ref: "#/components/parameters/OrderId" }]
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
     get:
       summary: Read an order (payer or administrator only)
       responses:
@@ -120,267 +188,497 @@ paths:
           description: Order including attendees
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/Order" }
-        "404": { $ref: "#/components/responses/Problem" }
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          $ref: "#/components/responses/Problem"
   /api/v1/orders/{id}/cancel:
-    parameters: [{ $ref: "#/components/parameters/OrderId" }]
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
     post:
       summary: Idempotently cancel the whole group before the event starts
-      description: Releases seats immediately. Confirmed paid orders are refunded asynchronously when cancellation is at least 24 hours before the event. Payment after an expired or unpaid canceled hold is always refunded.
+      description: Releases seats immediately. Confirmed paid orders are refunded
+        asynchronously when cancellation is at least 24 hours before the event.
+        Payment after an expired or unpaid canceled hold is always refunded.
       responses:
         "200":
           description: Updated order
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/Order" }
-        "409": { $ref: "#/components/responses/Problem" }
+              schema:
+                $ref: "#/components/schemas/Order"
+        "409":
+          $ref: "#/components/responses/Problem"
   /api/v1/organizer/events:
     get:
       summary: Organizer's events, or all events for an administrator
       responses:
         "200":
-          {
-            description: "items: id, content, occupied, capacity, capacityConflict",
-          }
-        "403": { $ref: "#/components/responses/Problem" }
+          description: "items: id, content, occupied, capacity, capacityConflict"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ManagedEvent"
+        "403":
+          $ref: "#/components/responses/Problem"
   /api/v1/organizer/events/{eventId}/attendees:
-    parameters: [{ $ref: "#/components/parameters/EventId" }]
+    parameters:
+      - $ref: "#/components/parameters/EventId"
     get:
       parameters:
-        - { in: query, name: q, schema: { type: string } }
-        - {
-            in: query,
-            name: page,
-            schema: { type: integer, minimum: 1, default: 1 },
-          }
-      responses:
-        "200": { description: "items, page, pageSize (50), total" }
-        "404": { $ref: "#/components/responses/Problem" }
-  /api/v1/organizer/events/{eventId}/attendees.csv:
-    parameters: [{ $ref: "#/components/parameters/EventId" }]
-    get:
-      parameters:
-        - { in: query, name: q, schema: { type: string } }
+        - in: query
+          name: q
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
       responses:
         "200":
-          description: UTF-8 BOM CSV, formula-safe cells, streamed using a 500-row database cursor
+          description: items, page, pageSize (50), total
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AttendeePage"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /api/v1/organizer/events/{eventId}/attendees.csv:
+    parameters:
+      - $ref: "#/components/parameters/EventId"
+    get:
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+      responses:
+        "200":
+          description: UTF-8 BOM CSV, formula-safe cells, streamed using a 500-row
+            database cursor
           content:
             text/csv:
-              schema: { type: string }
+              schema:
+                type: string
   /api/v1/staff/operations:
     get:
-      summary: Queue summary and pending orders; requires admin role and FEATURE_OPERATIONS=1
+      summary: Queue summary and pending orders; requires admin role and
+        FEATURE_OPERATIONS=1
       responses:
         "200":
-          {
-            description: Pending queue and order identifiers without attendee PII,
-          }
-        "404": { $ref: "#/components/responses/Problem" }
+          description: Pending queue and order identifiers without attendee PII
+        "404":
+          $ref: "#/components/responses/Problem"
   /webhooks/gateway:
     post:
       security: []
       summary: Signed payment gateway notifications
       parameters:
-        - {
-            in: header,
-            name: X-Gateway-Event-Id,
-            required: true,
-            schema: { type: string },
-          }
-        - {
-            in: header,
-            name: X-Gateway-Signature,
-            required: true,
-            schema: { type: string },
-          }
+        - in: header
+          name: X-Gateway-Event-Id
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-Gateway-Signature
+          required: true
+          schema:
+            type: string
       requestBody:
         required: true
         content:
           application/json:
-            schema: { type: object, required: [id, event, object] }
+            schema:
+              type: object
+              required:
+                - id
+                - event
+                - object
       responses:
-        "200": { description: Acknowledged; duplicates are safe }
-        "401": { $ref: "#/components/responses/Problem" }
+        "200":
+          description: Acknowledged; duplicates are safe
+        "401":
+          $ref: "#/components/responses/Problem"
         "409":
-          {
-            description: Unknown payment/order binding; the double retries delivery,
-          }
+          description: Unknown payment/order binding; the double retries delivery
   /internal/content:
     post:
       security: []
       summary: Import one versioned Bitrix snapshot
       parameters:
-        - {
-            in: header,
-            name: X-Content-Secret,
-            required: true,
-            schema: { type: string },
-          }
+        - in: header
+          name: X-Content-Secret
+          required: true
+          schema:
+            type: string
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: "#/components/schemas/Event" }
+            schema:
+              $ref: "#/components/schemas/Event"
       responses:
         "200":
-          {
-            description: "changed: true for a newer revision, false for a stale or duplicate revision",
-          }
-        "400": { $ref: "#/components/responses/Problem" }
+          description: "changed: true for a newer revision, false for a stale or duplicate
+            revision"
+        "400":
+          $ref: "#/components/responses/Problem"
   /health/live:
     get:
       security: []
       responses:
         "200":
-          {
-            description: PHP application is responding (does not require the database),
-          }
+          description: PHP application is responding (does not require the database)
   /health/ready:
     get:
       security: []
       responses:
-        "200": { description: Database and schema are accessible }
-        "503": { $ref: "#/components/responses/Problem" }
+        "200":
+          description: Database and schema are accessible
+        "503":
+          $ref: "#/components/responses/Problem"
 components:
   securitySchemes:
-    bearer: { type: http, scheme: bearer }
+    bearer:
+      type: http
+      scheme: bearer
   parameters:
     OrderId:
-      {
-        in: path,
-        name: id,
-        required: true,
-        schema: { type: string, pattern: "^[a-f0-9]{32}$" },
-      }
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string
+        pattern: ^[a-f0-9]{32}$
     EventId:
-      { in: path, name: eventId, required: true, schema: { type: string } }
+      in: path
+      name: eventId
+      required: true
+      schema:
+        type: string
   responses:
     Session:
-      description: Bearer token and public user fields. The website stores the token only in an HttpOnly cookie.
+      description: Bearer token and public user fields. The website stores the token
+        only in an HttpOnly cookie.
       content:
         application/json:
           schema:
             type: object
-            required: [token, user]
+            required:
+              - token
+              - user
             properties:
-              token: { type: string }
-              user: { type: object, required: [id, name, email, role] }
+              token:
+                type: string
+              user:
+                $ref: "#/components/schemas/User"
     Problem:
-      description: Stable code, localized message (Accept-Language), requestId. Errors are not cached.
+      description: Stable code, localized message (Accept-Language), requestId. Errors
+        are not cached.
       content:
         application/json:
           schema:
             type: object
-            required: [code, message, requestId]
+            required:
+              - code
+              - message
+              - requestId
             properties:
-              code: { type: string }
-              message: { type: string }
-              requestId: { type: string }
+              code:
+                type: string
+              message:
+                type: string
+              requestId:
+                type: string
   schemas:
     Localized:
       type: object
-      required: [ru, en]
+      required:
+        - ru
+        - en
       properties:
-        ru: { type: string, minLength: 1 }
-        en: { type: string, minLength: 1 }
+        ru:
+          type: string
+          minLength: 1
+        en:
+          type: string
+          minLength: 1
     Credentials:
       type: object
-      required: [email, password]
+      required:
+        - email
+        - password
       properties:
-        email: { type: string, format: email, maxLength: 254 }
-        password: { type: string, minLength: 10, maxLength: 128 }
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          minLength: 10
+          maxLength: 128
     Event:
       type: object
       required:
-        [
-          id,
-          slug,
-          version,
-          title,
-          description,
-          city,
-          cityEn,
-          topic,
-          format,
-          startsAt,
-          timezone,
-          registrationOpensAt,
-          capacity,
-          price,
-          venue,
-          address,
-          cover,
-          speakers,
-          program,
-          organizerEmail,
-          published,
-        ]
+        - id
+        - slug
+        - version
+        - title
+        - description
+        - city
+        - cityEn
+        - topic
+        - format
+        - startsAt
+        - timezone
+        - registrationOpensAt
+        - capacity
+        - price
+        - venue
+        - address
+        - cover
+        - speakers
+        - program
+        - organizerEmail
+        - published
       properties:
-        id: { type: string, pattern: "^[a-zA-Z0-9_-]{1,64}$" }
-        slug: { type: string, pattern: "^[a-z0-9-]{1,100}$" }
-        version: { type: integer, minimum: 0 }
-        title: { $ref: "#/components/schemas/Localized" }
-        description: { $ref: "#/components/schemas/Localized" }
-        city: { type: string }
-        cityEn: { type: string }
-        topic: { type: string, enum: [development, design, product, data] }
-        format: { type: string, enum: [conference, workshop, meetup] }
-        startsAt: { type: string, format: date-time }
-        registrationOpensAt: { type: string, format: date-time }
-        timezone: { type: string, description: IANA time zone identifier }
-        capacity: { type: integer, minimum: 0 }
-        available: { type: integer, minimum: 0, readOnly: true }
-        price: { type: integer, minimum: 0, description: Kopecks }
-        venue: { $ref: "#/components/schemas/Localized" }
-        address: { $ref: "#/components/schemas/Localized" }
-        cover: { type: string, enum: [orbit, type, grid, wave, blocks, nodes] }
-        organizerEmail: { type: string, format: email }
-        published: { type: boolean }
+        id:
+          type: string
+          pattern: ^[a-zA-Z0-9_-]{1,64}$
+        slug:
+          type: string
+          pattern: ^[a-z0-9-]{1,100}$
+        version:
+          type: integer
+          minimum: 0
+        title:
+          $ref: "#/components/schemas/Localized"
+        description:
+          $ref: "#/components/schemas/Localized"
+        city:
+          type: string
+        cityEn:
+          type: string
+        topic:
+          type: string
+          enum:
+            - development
+            - design
+            - product
+            - data
+        format:
+          type: string
+          enum:
+            - conference
+            - workshop
+            - meetup
+        startsAt:
+          type: string
+          format: date-time
+        registrationOpensAt:
+          type: string
+          format: date-time
+        timezone:
+          type: string
+          description: IANA time zone identifier
+        capacity:
+          type: integer
+          minimum: 0
+        available:
+          type: integer
+          minimum: 0
+          readOnly: true
+        price:
+          type: integer
+          minimum: 0
+          description: Kopecks
+        venue:
+          $ref: "#/components/schemas/Localized"
+        address:
+          $ref: "#/components/schemas/Localized"
+        cover:
+          type: string
+          enum:
+            - orbit
+            - type
+            - grid
+            - wave
+            - blocks
+            - nodes
+        organizerEmail:
+          type: string
+          format: email
+        published:
+          type: boolean
         speakers:
           type: array
           items:
             type: object
-            required: [name, role, initials]
+            required:
+              - name
+              - role
+              - initials
             properties:
-              name: { type: string }
-              role: { $ref: "#/components/schemas/Localized" }
-              initials: { type: string }
+              name:
+                type: string
+              role:
+                $ref: "#/components/schemas/Localized"
+              initials:
+                type: string
+              photoUrl:
+                type: string
+                maxLength: 2048
+                pattern: '^(https?://|/[^/])'
+                description: Public speaker photo URL; optional for older content.
         program:
           type: array
           items:
             type: object
-            required: [time, title]
+            required:
+              - time
+              - title
             properties:
-              time: { type: string, pattern: '^\d\d:\d\d$' }
-              title: { $ref: "#/components/schemas/Localized" }
+              time:
+                type: string
+                pattern: ^\d\d:\d\d$
+              title:
+                $ref: "#/components/schemas/Localized"
     Order:
       type: object
       required:
-        [
-          id,
-          eventId,
-          status,
-          total,
-          expiresAt,
-          createdAt,
-          checkoutUrl,
-          event,
-          attendees,
-        ]
+        - id
+        - eventId
+        - status
+        - total
+        - expiresAt
+        - createdAt
+        - checkoutUrl
+        - event
+        - attendees
       properties:
-        id: { type: string }
-        eventId: { type: string }
+        id:
+          type: string
+        eventId:
+          type: string
         status:
-          {
-            type: string,
-            enum:
-              [held, confirmed, expired, canceled, refund_pending, refunded],
-          }
-        total: { type: integer, minimum: 0 }
-        expiresAt: { type: string, format: date-time }
-        createdAt: { type: string, format: date-time }
-        checkoutUrl: { type: [string, "null"] }
-        event: { $ref: "#/components/schemas/Event" }
+          type: string
+          enum:
+            - held
+            - confirmed
+            - expired
+            - canceled
+            - refund_pending
+            - refunded
+        total:
+          type: integer
+          minimum: 0
+        expiresAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        checkoutUrl:
+          type:
+            - string
+            - "null"
+        event:
+          $ref: "#/components/schemas/Event"
         attendees:
           type: array
-          items: { type: object, required: [id, name, email, status] }
+          items:
+            $ref: "#/components/schemas/Attendee"
+    User:
+      type: object
+      required:
+        - id
+        - name
+        - email
+        - role
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum:
+            - participant
+            - organizer
+            - admin
+    Attendee:
+      type: object
+      required:
+        - id
+        - name
+        - email
+        - status
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        status:
+          type: string
+    ManagedEvent:
+      type: object
+      required:
+        - id
+        - content
+        - occupied
+        - capacity
+        - capacityConflict
+      properties:
+        id:
+          type: string
+        content:
+          $ref: "#/components/schemas/Event"
+        occupied:
+          type: integer
+        capacity:
+          type: integer
+        capacityConflict:
+          type: boolean
+    AttendeePage:
+      type: object
+      required:
+        - items
+        - page
+        - pageSize
+        - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Attendee"
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+    CatalogEvent:
+      allOf:
+        - $ref: "#/components/schemas/Event"
+        - type: object
+          required:
+            - available
+          properties:
+            available:
+              type: integer
+              minimum: 0

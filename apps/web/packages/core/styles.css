@@ -1,0 +1,167 @@
+.field-error {
+  color: var(--danger);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.ds-checkbox {
+  width: 17px;
+  height: 17px;
+  border: 1px solid var(--muted);
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  background: var(--white);
+  color: var(--ink);
+  padding: 0;
+}
+.ds-checkbox[data-checked] {
+  background: var(--accent);
+  border-color: var(--ink);
+}
+.ds-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  padding: 11px 12px;
+  min-width: 0;
+  text-align: left;
+  font: inherit;
+}
+.city-select .ds-select {
+  border: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.ds-select-positioner {
+  z-index: 100;
+}
+.ds-select-popup {
+  min-width: var(--anchor-width);
+  max-width: min(420px, calc(100vw - 24px));
+  max-height: min(var(--available-height), 320px);
+  overflow-y: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 8px 30px #20231f18;
+}
+.ds-select-option {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.ds-select-option[data-highlighted] {
+  background: var(--paper);
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.ds-select-option[data-selected] {
+  background: var(--accent);
+}
+.ds-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #20231f66;
+  z-index: 200;
+}
+.ds-dialog-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  z-index: 201;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.ds-dialog-popup h2 {
+  margin: 0 0 16px;
+}
+.ds-dialog-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.ds-date {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.ds-date-input {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--white);
+}
+.ds-date-input input {
+  width: 112px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 10px;
+  font: inherit;
+}
+.ds-calendar-trigger {
+  padding: 8px;
+  border-radius: 6px;
+  background: transparent;
+}
+.ds-calendar {
+  width: min(300px, calc(100vw - 24px));
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 8px 30px #20231f18;
+}
+.ds-calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ds-calendar-heading h2 {
+  font: inherit;
+  font-weight: 600;
+  margin: 0;
+}
+.ds-calendar-heading button {
+  padding: 8px 12px;
+  background: var(--paper);
+  border-radius: 6px;
+}
+.ds-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 12px;
+}
+.ds-calendar-day {
+  min-height: 32px;
+  background: var(--paper);
+  border-radius: 4px;
+}
+.ds-calendar-day[aria-pressed='true'] {
+  background: var(--accent);
+}

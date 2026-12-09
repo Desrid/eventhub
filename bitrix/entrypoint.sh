@@ -17,8 +17,10 @@ if [ ! -f /var/www/html/.eventhub-ready ]; then
   python3 /opt/eventhub/install.py
   printf '%s\n' '<?php header("Location: /bitrix/admin/");' > /var/www/html/index.php
   php /opt/eventhub/seed.php
+  php /opt/eventhub/install-speaker-photos.php --demo
   cp /opt/eventhub/init.php /var/www/html/bitrix/php_interface/init.php
   touch /var/www/html/.eventhub-ready
   chown -R www-data:www-data /var/www/html/local /var/www/html/bitrix/php_interface
 fi
+php /opt/eventhub/install-speaker-photos.php
 wait "$apache_pid"

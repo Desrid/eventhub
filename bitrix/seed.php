@@ -71,6 +71,7 @@ foreach (['TITLE_EN' => 'Название (EN)','CITY_RU' => 'Город','CITY_
 foreach (['ROLE_RU' => 'Должность','ROLE_EN' => 'Должность (EN)','INITIALS' => 'Инициалы'] as $c => $n) {
     prop($speakers, $c, $n);
 }
+prop($speakers, 'PHOTO', 'Фотография спикера', 'F', ['FILE_TYPE' => 'jpg,jpeg,png,webp']);
 foreach (['TITLE_EN' => 'Название (EN)','DESCRIPTION_EN' => 'Описание (EN)','TOPIC' => 'Тема: development / design / product / data','FORMAT' => 'Формат: conference / workshop / meetup','STARTS_AT' => 'Начало (RFC3339 с часовым поясом)','REGISTRATION_OPENS_AT' => 'Открытие записи (RFC3339)','ORGANIZER_EMAIL' => 'Email организатора','COVER' => 'Обложка: orbit / type / grid / wave / blocks / nodes','PROGRAM' => 'Программа: ЧЧ:ММ|Название RU|Title EN'] as $c => $n) {
     prop($events, $c, $n);
 }

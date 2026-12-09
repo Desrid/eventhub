@@ -2,7 +2,12 @@
 .tools
 artifacts
 **/node_modules
-**/.next
+**/.next*
+**/storybook-static
+**/test-results
+**/playwright-report
+**/.vitest
+**/*.tsbuildinfo
 **/vendor
 **/var
 .env

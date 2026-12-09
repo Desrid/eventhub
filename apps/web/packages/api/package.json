@@ -1,0 +1,33 @@
+{
+  "name": "@repo/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./client": "./client.ts",
+    "./query": "./query.ts",
+    "./schemas": "./codegen/schemas/index.ts",
+    "./mocks": "./codegen/faker/index.ts"
+  },
+  "scripts": {
+    "gen": "tsx generators/prepare.ts && redocly lint bundled.yaml --config redocly.yaml && kubb generate && oxfmt codegen",
+    "gen:check": "tsx generators/check.ts"
+  },
+  "dependencies": {
+    "@faker-js/faker": "10.6.0",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@kubb/adapter-oas": "5.5.6",
+    "@kubb/plugin-client": "5.5.4",
+    "@kubb/plugin-faker": "5.1.0",
+    "@kubb/plugin-ts": "5.0.5",
+    "@kubb/plugin-zod": "5.4.3",
+    "@redocly/cli": "2.62.1",
+    "kubb": "5.5.6"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.104.1"
+  }
+}

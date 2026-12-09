@@ -2,29 +2,90 @@
   "name": "eventhub-web",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "type": "module",
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
+    "prepare:standalone": "node tools/prepare-standalone.mjs",
     "start": "next start --hostname 127.0.0.1",
-    "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "test:browser": "node ../../scripts/browser-checks.mjs"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:component": "vitest run --project component",
+    "test:e2e": "playwright test",
+    "test:browser": "node ../../scripts/browser-checks.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "knip": "knip --strict",
+    "jscpd": "jscpd",
+    "api:gen": "npm run gen --workspace @repo/api",
+    "api:check": "npm run gen:check --workspace @repo/api",
+    "verify:fast": "npm run fmt:check && npm run lint && npm run typecheck",
+    "verify": "npm run verify:fast && npm run api:check && npm run knip && npm run jscpd && npm test && npm run test:e2e"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.1.0",
-    "lucide-react": "^0.468.0",
+    "@repo/api": "*",
+    "@repo/core": "*",
+    "@sentry/nextjs": "11.6.0",
+    "@t3-oss/env-nextjs": "0.13.11",
+    "@tanstack/react-query": "5.104.1",
+    "@vercel/otel": "2.1.3",
+    "adze": "2.3.0",
+    "framer-motion": "14.0.0",
+    "lucide-react": "1.54.0",
     "next": "16.4.6",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "tailwindcss": "^4.1.0"
+    "nuqs": "2.10.2",
+    "prom-client": "15.1.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "0.0.1",
+    "zod": "4.6.5"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
+    "@playwright/test": "1.65.1",
+    "@storybook/addon-a11y": "10.6.1",
+    "@storybook/addon-docs": "10.6.1",
+    "@storybook/nextjs-vite": "10.6.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.4",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@typescript/typescript6": "6.0.2",
+    "@vitejs/plugin-react": "6.1.2",
+    "@vitest/browser-playwright": "5.0.3",
     "axe-core": "^4.14.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "commitizen": "4.3.2",
+    "cz-conventional-changelog": "3.3.0",
+    "jscpd": "5.4.1",
+    "knip": "6.41.0",
+    "lefthook": "2.2.1",
+    "oxfmt": "0.72.0",
+    "oxlint": "1.87.0",
     "playwright": "^1.65.1",
-    "typescript": "^5.9.0"
+    "storybook": "10.6.1",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.4",
+    "vitest": "5.0.3",
+    "vitest-browser-react": "2.3.0",
+    "yaml": "2.9.1"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  },
+  "engines": {
+    "node": "^24.15.0",
+    "npm": "11.x"
   }
 }

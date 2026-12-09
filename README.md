@@ -28,6 +28,9 @@ Linux/macOS: `sh scripts/up.sh`.
 
 ## Проверки
 
+Фронтенд переведён на стек Webpractik nextjs-starter: [состав, команды и результаты миграции](docs/FRONTEND-STACK.md).
+Для локальной разработки фронтенда нужны Node.js 24.15+ и npm 11.
+
 ```text
 apps/web: npm ci; npm test; npm run build
 php apps/api/tests/integration.php

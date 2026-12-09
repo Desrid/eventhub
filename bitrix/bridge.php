@@ -54,7 +54,12 @@ final class EventHubBridge
             if (!$s) {
                 continue;
             }$sp = self::properties($s);
-            $speakers[] = ['name' => $s['NAME'],'role' => ['ru' => $sp['ROLE_RU'],'en' => $sp['ROLE_EN']],'initials' => $sp['INITIALS']];
+            $speaker = ['name' => $s['NAME'],'role' => ['ru' => $sp['ROLE_RU'],'en' => $sp['ROLE_EN']],'initials' => $sp['INITIALS']];
+            $photo = CFile::GetPath((int)(($sp['PHOTO'] ?? 0) ?: ($s['PREVIEW_PICTURE'] ?? 0)));
+            if ($photo) {
+                $speaker['photoUrl'] = rtrim(getenv('BITRIX_PUBLIC_URL') ?: 'http://localhost:8088', '/').$photo;
+            }
+            $speakers[] = $speaker;
         }
         $program = [];
         foreach (explode("\n", (string)($p['PROGRAM'] ?? '')) as $line) {
